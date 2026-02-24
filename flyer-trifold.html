@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praktikums-Flyer Wickelfalz - Therapiezentrum am Wolfsbankring</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Cabin:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page {
+    size: 297mm 210mm; /* A4 landscape */
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #d0d0d0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 20px;
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    background: #ffffff;
+    color: #2a2a2a;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    page-break-after: always;
+    display: flex;
+  }
+
+  @media print {
+    body { background: none; padding: 0; gap: 0; }
+    .page { box-shadow: none; }
+    .label { display: none; }
+    .fold-line { display: none; }
+  }
+
+  .label {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: -30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* Fold lines (screen only) */
+  .fold-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    border-left: 1px dashed rgba(255,0,0,0.3);
+    z-index: 100;
+    pointer-events: none;
+  }
+  .fold-line-1 { left: 99mm; }
+  .fold-line-2 { left: 198mm; }
+
+  /* 3 Panels: each 99mm wide */
+  .panel {
+    width: 99mm;
+    height: 210mm;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ======================================= */
+  /* AUSSENSEITE (Seite 1: sichtbar gefaltet) */
+  /* Reihenfolge: Rückseite | Vorderseite | Innenklappe */
+  /* ======================================= */
+
+  /* --- Panel 1: Rückseite (links außen) --- */
+  .outside .panel-back {
+    background: #ffffff;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .outside .panel-back .contact-header {
+    font-family: 'Cabin', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1F5EB4;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #EBF2FC;
+  }
+
+  .outside .panel-back .contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .outside .panel-back .contact-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 11px;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  .outside .panel-back .contact-item .icon svg {
+    width: 16px;
+    height: 16px;
+    fill: #1F5EB4;
+  }
+
+  .outside .panel-back .contact-item strong {
+    display: block;
+    color: #1a1a1a;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .outside .panel-back .map-placeholder {
+    background: #F4F8FE;
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .outside .panel-back .map-placeholder .directions {
+    font-size: 10px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  .outside .panel-back .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+    margin-top: auto;
+  }
+
+  .outside .panel-back .logo-area img {
+    height: 32px;
+    width: auto;
+  }
+
+  .outside .panel-back .logo-area .name {
+    font-family: 'Cabin', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: #1a1a1a;
+    letter-spacing: 0.3px;
+  }
+
+  .outside .panel-back .logo-area .url {
+    font-size: 9.5px;
+    color: #888;
+    font-weight: 300;
+  }
+
+  /* --- Panel 2: Vorderseite / Cover (mitte außen, sichtbar!) --- */
+  .outside .panel-cover {
+    position: relative;
+  }
+
+  .outside .panel-cover .cover-photo {
+    width: 100%;
+    height: 55%;
+    object-fit: cover;
+  }
+
+  .outside .panel-cover .cover-content {
+    padding: 20px 20px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .outside .panel-cover .badge {
+    display: inline-block;
+    background: #1F5EB4;
+    color: white;
+    font-family: 'Cabin', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    align-self: flex-start;
+  }
+
+  .outside .panel-cover h1 {
+    font-family: 'Cabin', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+  }
+
+  .outside .panel-cover h1 span {
+    color: #1F5EB4;
+  }
+
+  .outside .panel-cover .tagline {
+    font-size: 11.5px;
+    color: #555;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  .outside .panel-cover .cover-bar {
+    background: #1F5EB4;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+  }
+
+  .outside .panel-cover .cover-bar img {
+    height: 24px;
+    width: auto;
+    border-radius: 2px;
+  }
+
+  .outside .panel-cover .cover-bar .name {
+    font-family: 'Cabin', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.3px;
+  }
+
+  .outside .panel-cover .cover-bar .url {
+    font-size: 9px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 300;
+  }
+
+  /* --- Panel 3: Innenklappe (rechts außen, faltet nach innen) --- */
+  .outside .panel-flap {
+    background: #F4F8FE;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .outside .panel-flap .flap-icon {
+    width: 48px;
+    height: 48px;
+    background: #1F5EB4;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .outside .panel-flap .flap-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+  }
+
+  .outside .panel-flap h3 {
+    font-family: 'Cabin', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1F5EB4;
+    margin-bottom: 10px;
+  }
+
+  .outside .panel-flap p {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.6;
+    max-width: 200px;
+  }
+
+  .outside .panel-flap .cta-text {
+    margin-top: 20px;
+    font-family: 'Cabin', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #1F5EB4;
+  }
+
+  /* ======================================= */
+  /* INNENSEITE (Seite 2: aufgeklappt sichtbar) */
+  /* Reihenfolge: Innenklappe | Mitte | Rechts */
+  /* ======================================= */
+
+  /* --- Panel 1: Innenklappe innen (links) --- */
+  .inside .panel-left {
+    background: #ffffff;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .inside .panel-left .section-title {
+    font-family: 'Cabin', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #1F5EB4;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #EBF2FC;
+  }
+
+  .inside .panel-left .benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .inside .panel-left .benefit {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 10.5px;
+    line-height: 1.5;
+    color: #333;
+  }
+
+  .inside .panel-left .benefit .check {
+    color: #1F5EB4;
+    font-weight: 700;
+    min-width: 14px;
+    margin-top: 1px;
+  }
+
+  .inside .panel-left .quote-box {
+    background: #F4F8FE;
+    border-left: 3px solid #1F5EB4;
+    padding: 12px 14px;
+    border-radius: 0 6px 6px 0;
+    margin-top: auto;
+  }
+
+  .inside .panel-left .quote-box p {
+    font-size: 10px;
+    font-style: italic;
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  .inside .panel-left .quote-box .author {
+    font-size: 9.5px;
+    color: #1F5EB4;
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  /* --- Panel 2+3: Großes Foto über 2 Panels (Mitte + Rechts) --- */
+  .inside .panel-wide {
+    width: 198mm;
+    position: relative;
+  }
+
+  .inside .panel-wide .photo-area {
+    width: 100%;
+    height: 60%;
+    display: flex;
+    gap: 0;
+  }
+
+  .inside .panel-wide .photo-area img {
+    flex: 1;
+    object-fit: cover;
+    height: 100%;
+  }
+
+  .inside .panel-wide .info-area {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .inside .panel-wide .info-area h2 {
+    font-family: 'Cabin', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1a1a1a;
+    text-align: center;
+  }
+
+  .inside .panel-wide .info-area h2 span {
+    color: #1F5EB4;
+  }
+
+  .inside .panel-wide .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  .inside .panel-wide .feature {
+    text-align: center;
+  }
+
+  .inside .panel-wide .feature .feat-icon {
+    width: 40px;
+    height: 40px;
+    background: #EBF2FC;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+  }
+
+  .inside .panel-wide .feature .feat-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: #1F5EB4;
+  }
+
+  .inside .panel-wide .feature h4 {
+    font-family: 'Cabin', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+  }
+
+  .inside .panel-wide .feature p {
+    font-size: 10px;
+    color: #666;
+    line-height: 1.4;
+  }
+
+  .inside .panel-wide .cta-bar {
+    background: #1F5EB4;
+    padding: 12px 24px;
+    text-align: center;
+    margin-top: auto;
+  }
+
+  .inside .panel-wide .cta-bar p {
+    font-family: 'Cabin', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .inside .panel-wide .cta-bar .small {
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 300;
+  }
+</style>
+</head>
+<body>
+
+<div class="label">Außenseite (Wickelfalz - links: Rückseite, mitte: Cover, rechts: Innenklappe)</div>
+
+<!-- AUSSENSEITE -->
+<div class="page outside">
+  <div class="fold-line fold-line-1"></div>
+  <div class="fold-line fold-line-2"></div>
+
+  <!-- Panel 1: Rückseite -->
+  <div class="panel panel-back">
+    <div>
+      <div class="contact-header">Kontakt &amp; Anfahrt</div>
+      <div class="contact-list">
+        <div class="contact-item">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></span>
+          <div>
+            <strong>Adresse</strong>
+            Wolfsbankstraße 55<br>45355 Essen-Borbeck
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span>
+          <div>
+            <strong>Telefon</strong>
+            0201 - 437 490 30
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></span>
+          <div>
+            <strong>E-Mail</strong>
+            info@therapiezentrum-wolfsbankring.de
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg></span>
+          <div>
+            <strong>Webseite</strong>
+            therapiezentrumwolfsbankring.de
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-placeholder">
+      <div class="directions">
+        Kostenlose Parkplätze vorhanden<br>
+        Barrierefreier Zugang<br>
+        Essen-Borbeck, direkt am Wolfsbankring
+      </div>
+    </div>
+
+    <div class="logo-area">
+      <img src="images/image001.jpg" alt="Logo">
+      <div>
+        <div class="name">Therapiezentrum am Wolfsbankring</div>
+        <div class="url">therapiezentrumwolfsbankring.de</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 2: Cover / Vorderseite -->
+  <div class="panel panel-cover">
+    <img src="images/essen_082.jpg" alt="Eingangsbereich" class="cover-photo">
+    <div class="cover-content">
+      <div class="badge">Praktikum Physiotherapie</div>
+      <h1>Starte dein<br>Praktikum<br>bei <span>uns.</span></h1>
+      <p class="tagline">Erlebe den Praxisalltag in einer modernen, interdisziplinären Praxis.</p>
+    </div>
+    <div class="cover-bar">
+      <img src="images/image001.jpg" alt="Logo">
+      <div>
+        <div class="name">THERAPIEZENTRUM AM WOLFSBANKRING</div>
+        <div class="url">therapiezentrumwolfsbankring.de</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Panel 3: Innenklappe außen -->
+  <div class="panel panel-flap">
+    <div class="flap-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    </div>
+    <h3>Warum ein Praktikum bei uns?</h3>
+    <p>Wir zeigen dir, was Physiotherapie wirklich bedeutet &ndash; praxisnah, persönlich und in einem Team, das dich unterstützt.</p>
+    <div class="cta-text">Aufklappen &amp; mehr erfahren &rarr;</div>
+  </div>
+</div>
+
+<div class="label">Innenseite (aufgeklappt - links: Vorteile, mitte+rechts: Fotos &amp; Features)</div>
+
+<!-- INNENSEITE -->
+<div class="page inside">
+  <div class="fold-line fold-line-1"></div>
+  <div class="fold-line fold-line-2"></div>
+
+  <!-- Panel 1: Benefits -->
+  <div class="panel panel-left">
+    <div class="section-title">Das erwartet dich</div>
+    <div class="benefits">
+      <div class="benefit">
+        <span class="check">&#10003;</span>
+        <span>Hospitieren bei echten Behandlungen &ndash; Manuelle Therapie, Krankengymnastik, Lymphdrainage u.v.m.</span>
+      </div>
+      <div class="benefit">
+        <span class="check">&#10003;</span>
+        <span>Modernes Gerätetraining kennenlernen und unter Anleitung selbst ausprobieren</span>
+      </div>
+      <div class="benefit">
+        <span class="check">&#10003;</span>
+        <span>Interdisziplinärer Austausch mit Ergotherapeuten, Logopäden und Osteopathen</span>
+      </div>
+      <div class="benefit">
+        <span class="check">&#10003;</span>
+        <span>Patienten-Kontakt von Tag 1 &ndash; kein reines Zuschauen</span>
+      </div>
+      <div class="benefit">
+        <span class="check">&#10003;</span>
+        <span>Persönlicher Ansprechpartner, der dich durch das Praktikum begleitet</span>
+      </div>
+      <div class="benefit">
+        <span class="check">&#10003;</span>
+        <span>Flexible Praktikumsdauer &ndash; von Schnuppertag bis mehrwöchiges Praktikum</span>
+      </div>
+    </div>
+
+    <div class="quote-box">
+      <p>&bdquo;Das Praktikum hat mir gezeigt, dass Physiotherapie genau mein Ding ist. Das Team war super nett!&ldquo;</p>
+      <span class="author">&mdash; Ehem. Praktikantin</span>
+    </div>
+  </div>
+
+  <!-- Panel 2+3: Fotos + Features (breites Panel) -->
+  <div class="panel-wide">
+    <div class="photo-area">
+      <img src="images/essen_081.jpg" alt="Empfang">
+      <img src="images/essen_080.jpg" alt="Praxisflur">
+    </div>
+
+    <div class="info-area">
+      <h2>Unsere <span>Praxis</span> auf einen Blick</h2>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+          </div>
+          <h4>Moderne Ausstattung</h4>
+          <p>Gerätetraining auf einer ganzen Etage</p>
+        </div>
+        <div class="feature">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <h4>Starkes Team</h4>
+          <p>Persönliche Betreuung durch erfahrene Therapeuten</p>
+        </div>
+        <div class="feature">
+          <div class="feat-icon">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+          </div>
+          <h4>Vielfältige Einblicke</h4>
+          <p>Manuelle Therapie, KG, Lymphdrainage und mehr</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <p>Wir freuen uns auf dich!</p>
+      <span class="small">Bewerbung per E-Mail, Telefon oder einfach persönlich vorbeikommen</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

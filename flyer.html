@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Praktikums-Flyer - Therapiezentrum am Wolfsbankring</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Cabin:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @page {
+    size: A5 portrait;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: #d0d0d0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    padding: 40px 20px;
+  }
+
+  .page {
+    width: 148mm;
+    height: 210mm;
+    background: #ffffff;
+    color: #2a2a2a;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media print {
+    body { background: none; padding: 0; gap: 0; }
+    .page { box-shadow: none; }
+    .label { display: none; }
+  }
+
+  .label {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: -30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  /* === VORDERSEITE === */
+  .front .hero-image {
+    width: 100%;
+    height: 48%;
+    background: url('images/essen_082.jpg') center 40% / cover no-repeat;
+    position: relative;
+  }
+
+  .front .hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px 24px 18px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  }
+
+  .front .badge {
+    display: inline-block;
+    background: #1F5EB4;
+    color: white;
+    font-family: 'Cabin', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    padding: 5px 14px;
+    border-radius: 3px;
+  }
+
+  .front .content {
+    padding: 22px 24px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .front h1 {
+    font-family: 'Cabin', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    color: #1a1a1a;
+  }
+
+  .front h1 span {
+    color: #1F5EB4;
+  }
+
+  .front .subtitle {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 18px;
+    font-weight: 400;
+  }
+
+  .front .highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: auto;
+  }
+
+  .front .highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11.5px;
+    color: #333;
+  }
+
+  .front .highlight-icon {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    background: #EBF2FC;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .front .highlight-icon svg {
+    width: 15px;
+    height: 15px;
+    fill: #1F5EB4;
+  }
+
+  .front .bottom-bar {
+    background: #1F5EB4;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .front .bottom-bar .logo-img {
+    height: 28px;
+    width: auto;
+    border-radius: 3px;
+  }
+
+  .front .bottom-bar .bar-text {
+    color: white;
+  }
+
+  .front .bottom-bar .logo-text {
+    font-family: 'Cabin', sans-serif;
+    font-weight: 700;
+    font-size: 10.5px;
+    letter-spacing: 0.5px;
+  }
+
+  .front .bottom-bar .website {
+    font-size: 10px;
+    opacity: 0.85;
+    font-weight: 300;
+  }
+
+  /* === RÜCKSEITE === */
+  .back .header {
+    background: #1F5EB4;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .back .header .logo-img {
+    height: 36px;
+    width: auto;
+    border-radius: 3px;
+  }
+
+  .back .header-text h2 {
+    font-family: 'Cabin', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 2px;
+  }
+
+  .back .header-text p {
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 300;
+  }
+
+  .back .body {
+    padding: 18px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .back .section-title {
+    font-family: 'Cabin', sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #1F5EB4;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #EBF2FC;
+  }
+
+  .back .benefits {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .back .benefit {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: #333;
+  }
+
+  .back .benefit .check {
+    color: #1F5EB4;
+    font-size: 12px;
+    min-width: 14px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  .back .photo-strip {
+    display: flex;
+    gap: 8px;
+    height: 80px;
+  }
+
+  .back .photo-strip .photo-slot {
+    flex: 1;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .back .photo-strip .photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .back .quote-box {
+    background: #F4F8FE;
+    border-left: 3px solid #1F5EB4;
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .back .quote-box p {
+    font-size: 10.5px;
+    font-style: italic;
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  .back .quote-box .quote-author {
+    font-size: 10px;
+    color: #1F5EB4;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .back .contact-section {
+    background: #F4F8FE;
+    border-radius: 8px;
+    padding: 14px;
+  }
+
+  .back .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .back .contact-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 10px;
+    color: #444;
+    line-height: 1.4;
+  }
+
+  .back .contact-item .icon {
+    min-width: 16px;
+    text-align: center;
+  }
+
+  .back .contact-item .icon svg {
+    width: 13px;
+    height: 13px;
+    fill: #1F5EB4;
+  }
+
+  .back .contact-item strong {
+    display: block;
+    color: #1a1a1a;
+    font-size: 10px;
+    margin-bottom: 1px;
+    font-weight: 700;
+  }
+
+  .back .cta {
+    background: #1F5EB4;
+    text-align: center;
+    padding: 12px 24px;
+  }
+
+  .back .cta p {
+    font-family: 'Cabin', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 2px;
+  }
+
+  .back .cta .small {
+    font-size: 10px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 300;
+  }
+</style>
+</head>
+<body>
+
+<div class="label">Vorderseite</div>
+
+<!-- VORDERSEITE -->
+<div class="page front">
+  <div class="hero-image">
+    <div class="hero-overlay">
+      <div class="badge">Praktikum Physiotherapie</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <h1>Starte dein Praktikum<br>bei <span>uns.</span></h1>
+
+    <p class="subtitle">
+      Erlebe den Praxisalltag in einer modernen, interdisziplinären Praxis
+      und sammle wertvolle Erfahrungen in der Physiotherapie.
+    </p>
+
+    <div class="highlights">
+      <div class="highlight-item">
+        <div class="highlight-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
+        </div>
+        <span>Moderne Praxis mit Gerätetraining auf einer ganzen Etage</span>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        </div>
+        <span>Engagiertes Team mit persönlicher Betreuung</span>
+      </div>
+      <div class="highlight-item">
+        <div class="highlight-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        </div>
+        <span>Einblicke in vielfältige Behandlungsmethoden</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <img src="images/image001.jpg" alt="Logo" class="logo-img">
+    <div class="bar-text">
+      <div class="logo-text">THERAPIEZENTRUM AM WOLFSBANKRING</div>
+      <div class="website">therapiezentrumwolfsbankring.de</div>
+    </div>
+  </div>
+</div>
+
+<div class="label">Rückseite</div>
+
+<!-- RÜCKSEITE -->
+<div class="page back">
+  <div class="header">
+    <img src="images/image001.jpg" alt="Logo" class="logo-img">
+    <div class="header-text">
+      <h2>Dein Praktikum bei uns</h2>
+      <p>Physiotherapie hautnah erleben in Essen-Borbeck</p>
+    </div>
+  </div>
+
+  <div class="body">
+    <div>
+      <div class="section-title">Das erwartet dich</div>
+      <div class="benefits">
+        <div class="benefit">
+          <span class="check">&#10003;</span>
+          <span>Hospitieren bei echten Behandlungen &ndash; Manuelle Therapie, Krankengymnastik, Lymphdrainage u.v.m.</span>
+        </div>
+        <div class="benefit">
+          <span class="check">&#10003;</span>
+          <span>Modernes Gerätetraining kennenlernen und unter Anleitung selbst ausprobieren</span>
+        </div>
+        <div class="benefit">
+          <span class="check">&#10003;</span>
+          <span>Interdisziplinärer Austausch mit Ergotherapeuten, Logopäden und Osteopathen</span>
+        </div>
+        <div class="benefit">
+          <span class="check">&#10003;</span>
+          <span>Patienten-Kontakt von Tag 1 &ndash; kein reines Zuschauen</span>
+        </div>
+        <div class="benefit">
+          <span class="check">&#10003;</span>
+          <span>Persönlicher Ansprechpartner, der dich durch das Praktikum begleitet</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-strip">
+      <div class="photo-slot"><img src="images/essen_081.jpg" alt="Empfang mit Logo"></div>
+      <div class="photo-slot"><img src="images/essen_080.jpg" alt="Praxisflur"></div>
+    </div>
+
+    <div class="quote-box">
+      <p>&bdquo;Das Praktikum hier hat mir gezeigt, dass Physiotherapie genau mein Ding ist. Das Team war super nett und ich durfte richtig viel mitmachen!&ldquo;</p>
+      <span class="quote-author">&mdash; Ehem. Praktikantin</span>
+    </div>
+
+    <div class="contact-section">
+      <div class="section-title">Bewirb dich jetzt</div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </span>
+          <div>
+            <strong>Adresse</strong>
+            Wolfsbankstraße 55<br>45355 Essen
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </span>
+          <div>
+            <strong>Telefon</strong>
+            0201 - 437 490 30
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </span>
+          <div>
+            <strong>E-Mail</strong>
+            info@therapiezentrum-<br>wolfsbankring.de
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="icon">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+          </span>
+          <div>
+            <strong>Webseite</strong>
+            therapiezentrum-<br>wolfsbankring.de
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <p>Wir freuen uns auf dich!</p>
+    <span class="small">Bewerbung per E-Mail, Telefon oder einfach persönlich vorbeikommen</span>
+  </div>
+</div>
+
+</body>
+</html>
